@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 
 /*
   BookEase – Home page (Tailwind CSS version)
@@ -165,16 +166,7 @@ export default function Home() {
   }, [query, category]);
 
   return <>
-     {/* Navbar */}
-      <header className=" flex  items-center justify-between px-5 py-4">
-        <a href="/" className="text-2xl font-extrabold tracking-tight">BookEase</a>
-        <nav aria-label="Main" className="flex items-center gap-4 text-[15px] font-medium sm:gap-6">
-          <a href="/events" className="hidden text-xl hover:text-[#5b3df5] sm:inline">Events</a>
-          <a href="/my-bookings" className="hidden text-xl hover:text-[#5b3df5] md:inline">My bookings</a>
-          <a href="/login" className="text-xl hover:text-[#5b3df5]">Log in</a>
-          <a href="/register" className={`${btnPrimary} px-4 py-2 text-xl`}>Sign up</a>
-        </nav>
-      </header>
+     
     <div className="m-5 min-h-screen bg-[#eef1f9] leading-normal text-[#15183a]">
      
 
@@ -279,9 +271,9 @@ export default function Home() {
             Add your event and venue, set the seats, and track reservations from one place.
           </p>
         </div>
-        <a href="/register?role=organizer" className={`${btnBase} bg-[#ffc53d] px-5 py-3 text-[#15183a] hover:bg-[#ffb800]`}>
+        <Link to="/login" className={`${btnBase} bg-[#ffc53d] px-5 py-3 text-[#15183a] hover:bg-[#ffb800]`}>
           Create an organizer account
-        </a>
+        </Link>
       </section>
 
       <footer className="flex  flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-[#4a4f73]">
