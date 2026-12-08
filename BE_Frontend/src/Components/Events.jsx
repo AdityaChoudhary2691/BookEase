@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 
 /*
   BookEase – Events page (Tailwind CSS, frontend only)
@@ -236,13 +237,13 @@ function EventCard({ ev, index }) {
                   Sold out
                 </button>
               ) : (
-                <a
-                  href={`/events/${ev.id}`}
+                <Link
+                  to={`/events/${ev.id}`}
                   className="group/btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#ffc53d] py-3 font-bold text-[#15183a] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Book seats
                   <span className="transition-transform group-hover/btn:translate-x-1">→</span>
-                </a>
+                </Link>
               )}
             </div>
           </div>
