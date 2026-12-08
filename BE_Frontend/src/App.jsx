@@ -3,6 +3,7 @@ import Home from './Components/Home'
 import { Link, Route, Routes } from 'react-router'
 import Login from './Components/Login'
 import Events from './Components/Events'
+import EventsBooking from './Components/EventsBooking'
 
 const App = () => {
   
@@ -26,6 +27,7 @@ const btnPrimary = `${btnBase} bg-[#5b3df5] text-white hover:bg-[#4528d6]`;
     <Route path='/' element={<Home/>}></Route>
     <Route path='/login' element={<Login/>}></Route>
     <Route path='/events' element={<Events/>}></Route>
+    <Route path='/eventsbooking' element={<EventsBooking/>}></Route>
   </Routes>
   </>
 }
