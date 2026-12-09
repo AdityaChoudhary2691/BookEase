@@ -3,8 +3,10 @@ import { Link, Route, Routes, useLocation, useParams } from "react-router";
 import Home from "./Components/Home";
 import Login from "./Components/Login";
 import Events from "./Components/Events";
-import Shared from "./Components/Shared";
 import EventsBooking from "./Components/EventsBooking";
+import MyEvents from "./Components/MyEvents";
+import MyTickets from "./Components/MyTickets"
+import CreateEvent from "./Components/CreateEvent"
 
 const btnBase =
   "inline-flex items-center justify-center rounded-[10px] font-bold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#5b3df5]";
@@ -41,7 +43,9 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/events" element={<Events />} />
-        <Route path="/share" element={<Shared/>} />
+        <Route path="/Mytickets" element={<MyTickets/>} />
+        <Route path="/Myevents" element={<MyEvents />} />
+        <Route path="/Createevent" element={<CreateEvent />} />
         <Route path="/events/:id" element={<EventsBookingRoute />} />
       </Routes>
     </>
