@@ -105,8 +105,8 @@ function Stat({ label, value, money, accent, delay }) {
   return (
     <div className="bk-rise rounded-2xl border border-[#d9deef] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg" style={{ animationDelay: `${delay}ms` }}>
       <span className={`mb-3 block h-1.5 w-10 rounded-full ${accent}`} />
-      <p className="text-3xl font-extrabold tracking-tight">{money ? inr(n) : n}</p>
-      <p className="mt-1 text-sm font-medium text-[#4a4f73]">{label}</p>
+      <p className="text-4xl font-extrabold tracking-tight">{money ? inr(n) : n}</p>
+      <p className="mt-1 text-m font-medium text-[#4a4f73]">{label}</p>
     </div>
   );
 }
@@ -139,34 +139,34 @@ function TicketCard({ b, index, onOpen }) {
       {/* details */}
       <div className="flex-1 p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-[#5b3df5]">{b.category}</span>
-          {active && <span className="rounded-full bg-[#ffc53d]/30 px-2.5 py-0.5 text-xs font-bold text-[#7a5600]">{countdown(b.date)}</span>}
-          {st === "past" && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-500">Attended</span>}
-          {st === "cancelled" && <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-600">Cancelled</span>}
+          <span className="text-s font-bold text-[#5b3df5]">{b.category}</span>
+          {active && <span className="rounded-full bg-[#ffc53d]/30 px-2.5 py-0.5 text-s font-bold text-[#7a5600]">{countdown(b.date)}</span>}
+          {st === "past" && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-s font-bold text-slate-500">Attended</span>}
+          {st === "cancelled" && <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-s font-bold text-rose-600">Cancelled</span>}
         </div>
-        <h3 className="mt-1 text-xl font-extrabold tracking-tight">{b.title}</h3>
-        <p className="text-sm text-[#4a4f73]">{b.artist}</p>
+        <h3 className="mt-1 text-2xl font-extrabold tracking-tight">{b.title}</h3>
+        <p className="text-m text-[#4a4f73]">{b.artist}</p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div>
-            <dt className="text-xs text-[#6b7094]">When</dt>
+            <dt className="text-s text-[#6b7094]">When</dt>
             <dd className="font-semibold">{fmtTime(b.time)}</dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6b7094]">Where</dt>
+            <dt className="text-s text-[#6b7094]">Where</dt>
             <dd className="font-semibold">{b.venue}, {b.city}</dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6b7094]">Seats</dt>
+            <dt className="text-s text-[#6b7094]">Seats</dt>
             <dd className="mt-0.5 flex flex-wrap gap-1.5">
               {b.items.map((i) => (
-                <span key={i.seat} className="rounded-md bg-[#eef1f9] px-2 py-0.5 text-xs font-extrabold">{i.seat}</span>
+                <span key={i.seat} className="rounded-md bg-[#eef1f9] px-2 py-0.5 text-s font-extrabold">{i.seat}</span>
               ))}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6b7094]">Paid</dt>
-            <dd className="font-semibold">{b.total === 0 ? "Free" : inr(b.total)}</dd>
+            <dt className="text-s text-[#6b7094]">Paid</dt>
+            <dd className="font-bold text-xl">{b.total === 0 ? "Free" : inr(b.total)}</dd>
           </div>
         </dl>
       </div>
@@ -363,7 +363,7 @@ export default function MyTickets() {
 
   return (
     <div className="min-h-screen bg-[#eef1f9] text-[#15183a]">
-      <div className="mx-auto max-w-5xl px-5 pb-20 pt-8">
+      <div className="mx-auto max-w-[125rem] px-5 pb-20 pt-8">
         <div className="bk-rise flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.05] tracking-tight">Your tickets</h1>
@@ -383,7 +383,7 @@ export default function MyTickets() {
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter tickets">
           {TABS.map((t) => (
             <button key={t.key} type="button" aria-pressed={tab === t.key} onClick={() => setTab(t.key)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5b3df5] ${
+              className={`rounded-full border px-4 py-1.5 text-m font-semibold transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5b3df5] ${
                 tab === t.key ? "border-[#15183a] bg-[#15183a] text-white" : "border-[#d9deef] bg-white hover:border-[#5b3df5]"
               }`}>
               {t.label} <span className="opacity-60">{groups[t.key].length}</span>

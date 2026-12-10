@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { Link } from "react-router";
+import {AppContext} from "./AppContext";
 
 /*
   BookEase – Home page (Tailwind CSS version)
@@ -8,28 +9,7 @@ import { Link } from "react-router";
   - EVENTS is sample data. Later, replace it with a fetch to GET /api/events in a useEffect.
 */
 
-const EVENTS = [
-  { id: 1, artist: "Neon Monsoon", title: "Neon Monsoon Live", category: "Music", city: "Delhi", venue: "JLN Stadium", date: "2026-12-20", price: 2499, total: 500, left: 86,  gradient: "from-[#5b3df5] to-[#d6336c]" },
-  { id: 2, artist: "Kabir Anand", title: "Open Mic Finals", category: "Comedy", city: "Gurugram", venue: "Kingdom of Dreams", date: "2026-12-12", price: 799, total: 200, left: 14,  gradient: "from-[#ff7a18] to-[#af002d]" },
-  { id: 3, artist: "DJ Aurora", title: "Midnight Pulse", category: "Music", city: "Mumbai", venue: "NCPA Open Air", date: "2026-12-27", price: 1799, total: 300, left: 52,  gradient: "from-[#00c6ff] to-[#5b3df5]" },
-  { id: 4, artist: "Dr. Meera Rao", title: "DevSummit India 2027", category: "Tech", city: "Bengaluru", venue: "BIEC", date: "2027-01-16", price: 1499, total: 800, left: 412, gradient: "from-[#11998e] to-[#38ef7d]" },
-  { id: 5, artist: "The Raga Collective", title: "Strings & Sunsets", category: "Music", city: "Jaipur", venue: "Amer Fort Lawns", date: "2027-01-23", price: 2999, total: 250, left: 9, gradient: "from-[#f7971e] to-[#ffd200]" },
-  { id: 6, artist: "Delhi Runners Club", title: "Half Marathon Expo", category: "Sports", city: "Delhi", venue: "Pragati Maidan", date: "2027-01-09", price: 299, total: 1000, left: 640,  gradient: "from-[#ee0979] to-[#ff6a00]" },
-  { id: 7, artist: "Zoya & The Loops", title: "Indie Night Vol. 4", category: "Music", city: "Noida", venue: "Sector 62 Hub", date: "2026-12-15", price: 0, total: 150, left: 71,  gradient: "from-[#8e2de2] to-[#4a00e0]" },
-  { id: 8, artist: "Rohan Mehta", title: "The Laugh Factory Tour", category: "Comedy", city: "Pune", venue: "Hard Rock Café", date: "2027-02-06", price: 999, total: 180, left: 0, gradient: "from-[#2193b0] to-[#6dd5ed]" },
-];
 
-const CATEGORIES = ["All", "Music", "Comedy", "Tech", "Sports"];
-
-const STEPS = [
-  { title: "Find an event", text: "Search by name or city, or filter by category." },
-  { title: "Pick your seats", text: "See what's still open before you commit." },
-  { title: "Confirm and go", text: "Your booking stays in your account, ready to manage." },
-];
-
-const ROWS = ["A", "B", "C", "D", "E"];
-const COLS = 10;
-const TAKEN = new Set(["A3","A4","A7","B1","B2","B6","B7","B8","C5","C6","D2","D3","D9","D10","E4","E5","E6"]);
 
 function formatDate(iso) {
   const d = new Date(iso + "T00:00:00");
@@ -44,7 +24,7 @@ const btnBase =
   "inline-flex items-center justify-center rounded-[10px] font-bold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#5b3df5]";
 const btnPrimary = `${btnBase} bg-[#5b3df5] text-white hover:bg-[#4528d6]`;
 
-function SeatPreview() {
+const SeatPreview = ({ROWS,COLS,TAKEN})=> {
   const [picked, setPicked] = useState(["C3", "C4"]);
   const toggle = (id) =>
     setPicked((p) => (p.includes(id) ? p.filter((s) => s !== id) : [...p, id]));
@@ -151,6 +131,14 @@ function EventCard({ ev }) {
 
 
 export default function Home() {
+
+  const{ EVENTS,
+  STEPS,
+  ROWS,
+  COLS,
+  TAKEN,
+  CATEGORIES }=useContext(AppContext);
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
 
@@ -203,7 +191,7 @@ export default function Home() {
           </form>
         </div>
 
-        <SeatPreview />
+        <SeatPreview  ROWS={ROWS} COLS={COLS} TAKEN={TAKEN}/>
       </section>
 
       {/* Events */}
@@ -244,7 +232,7 @@ export default function Home() {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-[repeat(auto-fill,minmax(330px,1fr))]">
-            {results.map((ev) => <EventCard key={ev.id} ev={ev} />)}
+            {results.slice(0,10).map((ev) => <EventCard key={ev.id} ev={ev} />)}
           </div>
         )}
       </section>
